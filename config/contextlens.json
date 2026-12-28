@@ -1,0 +1,42 @@
+{
+  "sessions": [
+    {
+      "id": "sess-001",
+      "project": "webapp",
+      "closed": false,
+      "bytes": 1340000000,
+      "tool_outputs": [
+        {"tool": "Read", "bytes": 50000000, "line": 12},
+        {"tool": "Bash", "bytes": 320000000, "line": 40}
+      ],
+      "files": [
+        {"path": "memory/auto.md", "bytes": 3200000, "loaded_full": false},
+        {"path": "TASKS.md", "bytes": 5100000, "loaded_full": true}
+      ]
+    },
+    {
+      "id": "sess-002",
+      "project": "cli-tool",
+      "closed": true,
+      "bytes": 500000,
+      "tool_outputs": [
+        {"tool": "Grep", "bytes": 200000, "line": 8}
+      ],
+      "files": [
+        {"path": "src/main.py", "bytes": 48000, "loaded_full": false}
+      ]
+    },
+    {
+      "id": "sess-003",
+      "project": null,
+      "closed": false,
+      "bytes": 2000000,
+      "tool_outputs": [
+        {"tool": "cat", "bytes": 1500000, "line": 3}
+      ],
+      "files": [
+        {"path": "config.yaml", "bytes": 1200000, "loaded_full": true}
+      ]
+    }
+  ]
+}
