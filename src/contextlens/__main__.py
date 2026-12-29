@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from ._core import analyze, gate_reached
+from ._core import SEVERITY_ORDER, analyze, gate_reached
 
 PROG = "contextlens"
 
@@ -25,7 +25,7 @@ def _render_text(report) -> str:
     for tool, e in sorted(report.by_tool.items(), key=lambda kv: -kv[1]["bytes"]):
         lines.append(f"    {tool:<18} outputs={e['outputs']:<5} bytes={e['bytes']}")
     lines.append("  findings    :")
-    for f in sorted(report.findings, key=lambda x: x.severity):
+    for f in sorted(report.findings, key=lambda x: SEVERITY_ORDER.get(x.severity, 9)):
         lines.append(f"  [{f.severity:<8}] {f.rule} {f.where} {f.message}")
         lines.append(f"             evidence: {f.evidence}")
     for n in report.notes:
@@ -62,7 +62,7 @@ def main(argv=None) -> int:
     path = Path(args.input)
     try:
         text = path.read_text(encoding="utf-8")
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         print(f"{PROG}: cannot read {args.input}: {e}", file=sys.stderr)
         return 2
     try:

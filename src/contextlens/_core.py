@@ -121,6 +121,7 @@ def analyze(data: dict, *, session_ceiling: int = 50_000_000,
 
         for j, fl in enumerate(sess.get("files") or []):
             if not isinstance(fl, dict):
+                r.notes.append(f"{where} files[{j}] not an object; skipped")
                 continue
             fb = _num(fl.get("bytes"))
             fw = f"{where} files[{j}] path={fl.get('path', '?')}"
