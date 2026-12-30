@@ -4,6 +4,9 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+**30-second pitch (copy-paste)**
+Audit where an AI coding agent's context actually goes. contextlens reads Codex / Claude Code / Gemini CLI session logs and attributes every byte of context growth to a project, session, or tool, then flags the context black holes — sessions left open, whole files loaded unfiltered, tool output piling up — with a file:line rule ID you can verify yourself instead of trusting the tool. Zero-dependency Python, runs in one command, exit=1 on critical so it drops straight into CI.
+
 > **审计 AI 编程 Agent 的会话上下文膨胀，定位「上下文黑洞」，让每一份 token 消耗可归因、可复核。**
 
 **解决谁的什么痛点**：长期不关闭的会话、只增不减的 memory、未过滤的工具输出全量加载，把上下文堆到 1.34GB，最终烧光额度却不知花在哪。
